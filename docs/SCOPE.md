@@ -10,10 +10,10 @@ One architectural assumption:
 
 > Firebase Authentication + Firestore membership records can replace Clerk for multi-tenant B2B SaaS workspace management, covering exactly these four flows:
 
-1. **Sign-up** — email/password registration, user document written to Firestore via Cloud Function trigger on first sign-in
+1. **Sign-up** — email/password registration, user document written to Firestore via Cloud Function trigger on first sign-up
 2. **Workspace creation** — authenticated user creates a workspace, becomes the owner, membership written to Firestore
 3. **Member invite** — owner or admin invites by email with a role; invite token stored in Firestore; invitee accepts via a URL; member document written; token deleted
-4. **Role-gated access** — middleware reads the user's membership document and enforces four roles: `owner`, `admin`, `member`, `driver`
+4. **Role-gated access** — Server Components read the user's membership document and enforce three roles: `owner`, `admin`, `member`
 
 The Security Rules are part of the scope. Workspace isolation enforced at the database layer — not just in application code — is required for the assumption to hold.
 
@@ -38,6 +38,9 @@ The Security Rules are part of the scope. Workspace isolation enforced at the da
 
 ### Profile management
 **Excluded because:** out of scope for the membership model. Firebase Auth handles display name and email. Extending the user document is a product decision, not an architectural one.
+
+### Member management (role updates, removal)
+**Excluded because:** the data model supports it (a member document write for role update, a delete for removal), but neither operation introduces new architectural uncertainty. The invite and role-gating flows already prove that Firestore membership records are the correct primitive. Adding a management UI would be product work, not a new architectural signal.
 
 ### Deployment to a real Firebase project
 **Excluded because:** the assumption is about the programming model, not the deployment target. All development runs against the Firebase Local Emulator Suite with project ID `demo-firebase-multitenant`. Deployment is one string change in `.firebaserc`.

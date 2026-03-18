@@ -60,7 +60,7 @@ Store the invite as a document at `/invites/{token}` where `token` is a `crypto.
 
 **On token reuse:** The accept handler runs in a Firestore transaction. The transaction reads the token document first. If it has already been deleted (consumed), the read returns empty and the handler throws `'Invite not found or already used.'` The second acceptance attempt fails cleanly.
 
-**On expiry:** The `expiresAt` field is checked in application code. Security Rules do not enforce expiry — Firestore Rules cannot compare `Timestamp` fields to `request.time` for subcollection documents in a way that is both correct and readable. Application-layer expiry is sufficient here; the window for an expired-but-undeleted token is bounded by the 48-hour TTL.
+**On expiry:** The `expiresAt` field is checked in application code. Firestore Rules can compare a `Timestamp` field to `request.time` (`resource.data.expiresAt > request.time`), but the syntax is fragile — type coercion and null handling make it easy to write a rule that compiles but evaluates incorrectly. Application-layer expiry is simpler to read, test, and reason about. An expired token that somehow slips past application code is still deleted on first use by the transaction, bounding the risk to the 48-hour TTL.
 
 **Security properties:**
 - Confidentiality: token is never listed, only fetched by exact ID

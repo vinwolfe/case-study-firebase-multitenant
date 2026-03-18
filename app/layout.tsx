@@ -6,7 +6,7 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 
 export const metadata: Metadata = {
-  title: 'firebase-multitenant-starter',
+  title: 'case-study-firebase-multitenant',
   description: 'Firebase Auth + Firestore multi-tenant workspace management',
 }
 

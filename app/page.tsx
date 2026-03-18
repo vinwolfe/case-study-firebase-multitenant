@@ -9,7 +9,7 @@ export default function HomePage() {
   return (
     <main className="min-h-screen flex items-center justify-center bg-gray-50">
       <div className="text-center space-y-4">
-        <h1 className="text-2xl font-semibold">firebase-multitenant-starter</h1>
+        <h1 className="text-2xl font-semibold">case-study-firebase-multitenant</h1>
         <p className="text-gray-600 text-sm max-w-sm mx-auto">
           A proof-of-concept for multi-tenant B2B SaaS using Firebase Auth and Firestore.
         </p>

@@ -1,5 +1,5 @@
 {
-  "name": "firebase-multitenant-starter-functions",
+  "name": "case-study-firebase-multitenant-functions",
   "version": "0.1.0",
   "private": true,
   "main": "lib/index.js",

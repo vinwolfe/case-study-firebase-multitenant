@@ -51,7 +51,7 @@ Use Firestore membership records:
 
 ```
 /workspaces/{workspaceId}/members/{uid}
-  role: 'owner' | 'admin' | 'member' | 'driver'
+  role: 'owner' | 'admin' | 'member'
   joinedAt: Timestamp
 ```
 
@@ -72,4 +72,4 @@ The active workspace is stored in a client-side cookie set when the user selects
 - No built-in tenant isolation at the auth layer — isolation is enforced by Security Rules (see `docs/security-rules-rationale.md`)
 
 **The cost of the read:**
-One `getDoc` call per request in middleware is the price of this approach. At Firestore's pricing ($0.06 per 100k reads), this is negligible at early SaaS scale. At enterprise scale, a caching layer (e.g. session cookie carrying encoded role, refreshed on membership change) would eliminate the per-request read. That optimisation is not in scope here.
+One `getDoc` call per role-gated Server Component render is the price of this approach. (Middleware runs in the Edge Runtime and cannot import `firebase-admin`, so it only checks for cookie presence — the actual membership read happens in Server Components via `lib/firebase/server.ts`.) At Firestore's pricing ($0.06 per 100k reads), this is negligible at early SaaS scale. At enterprise scale, a caching layer (e.g. Firebase custom claims embedding role in the ID token, refreshed on membership change) would eliminate the per-request read. That optimisation is out of scope here.

@@ -1,5 +1,5 @@
 {
-  "name": "firebase-multitenant-starter",
+  "name": "case-study-firebase-multitenant",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "emulator": "firebase emulators:start --import=./emulator-data --export-on-exit=./emulator-data",
-    "functions:build": "pnpm --filter firebase-multitenant-starter-functions build",
+    "functions:build": "pnpm --filter case-study-firebase-multitenant-functions build",
     "test:rules": "firebase emulators:exec --only firestore 'tsx --test firestore.rules.test.ts'"
   },
   "dependencies": {
