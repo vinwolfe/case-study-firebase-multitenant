@@ -16,12 +16,12 @@ Build started: 2026-03-18
 
 ### Flow 1 — Sign-up
 
-- **Started:** _pending_
+- **Started:** 2026-03-18
 - **Completed:** _pending_
 - **Actual hours:** _pending_
 - **Complexity rating:** ⬜ simpler than expected / ⬜ as expected / ⬜ more complex than expected
 - **Surprises:**
-  > _Specific moments of unexpected complexity or simplicity, with the exact line of code or Firebase behaviour that caused it._
+  > **Gen 2 has no post-creation Auth trigger.** Gen 1 had `functions.auth.user().onCreate()` — a non-blocking trigger that fired after the user record was committed. Gen 2 has no equivalent. The two options are `beforeUserCreated` (blocking, fires before commitment) or writing the document client-side. We chose `beforeUserCreated` for server-side guarantees, but this means a Firestore write failure can block signup. The error is caught and logged rather than re-thrown to mitigate this, but the tradeoff exists and was not anticipated.
 
 ---
 
