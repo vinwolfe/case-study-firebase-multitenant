@@ -21,7 +21,11 @@ export interface WorkspaceDoc {
 
 // /workspaces/{workspaceId}/members/{uid}
 // Written by workspace creation (owner) and invite accept (all other roles).
+// uid is stored as a field (redundant with the document ID) to enable a
+// collectionGroup query: "find all workspaces this user is a member of".
+// Without this field there is no clean client-side query across workspaces.
 export interface MemberDoc {
+  uid: string
   role: Role
   joinedAt: Timestamp
 }

@@ -29,12 +29,12 @@ Build started: 2026-03-18
 
 ### Flow 2 — Workspace Creation
 
-- **Started:** _pending_
-- **Completed:** _pending_
-- **Actual hours:** _pending_
-- **Complexity rating:** ⬜ simpler than expected / ⬜ as expected / ⬜ more complex than expected
+- **Started:** 2026-03-18
+- **Completed:** 2026-03-18
+- **Actual time:** ~15 min
+- **Complexity rating:** ✅ as expected
 - **Surprises:**
-  > _To be filled in._
+  > **collectionGroup query requires a redundant uid field.** To query "all workspaces this user is a member of", we need `collectionGroup(db, 'members')` filtered by `uid`. But the document ID already is the uid — there's no way to filter a collection group by the last segment of the document path. The only clean solution is to store `uid` as an explicit field in the member document, even though it duplicates the document ID. Minor, but non-obvious to anyone coming from a relational background.
 
 ---
 
@@ -80,7 +80,7 @@ Build started: 2026-03-18
 | #2 | Firebase client & admin initialisation | ~15 min |
 | #3 | Cloud Function: user doc on signup | ~15 min |
 | #4 | Flow 1 — Sign-up UI & auth | ~15 min |
-| #5 | Flow 2 — Workspace creation | _pending_ |
+| #5 | Flow 2 — Workspace creation | ~15 min |
 | #6 | Flow 3 — Member invite | _pending_ |
 | #7 | Flow 4 — Role-gated middleware & UI | _pending_ |
 | #8 | Firestore Security Rules | _pending_ |
