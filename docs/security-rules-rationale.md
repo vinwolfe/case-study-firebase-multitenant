@@ -1,6 +1,6 @@
 # Security Rules Rationale
 
-Written alongside Issue #8. Updated after Issue #9 tests pass.
+Written alongside Issue #8. Updated after Issue #9 — all 32 tests pass.
 
 ---
 
