@@ -8,7 +8,6 @@
  *   user-owner  — uid of the workspace owner
  *   user-admin  — uid of a workspace admin
  *   user-member — uid of a workspace member
- *   user-driver — uid of a workspace driver
  *   user-other  — authenticated user who has no membership in the workspace
  *
  * Workspace ID: ws-1
@@ -44,7 +43,6 @@ const INVITE_TOKEN = 'invite-token-1'
 const OWNER = { uid: 'user-owner', email: 'owner@test.com' }
 const ADMIN = { uid: 'user-admin', email: 'admin@test.com' }
 const MEMBER = { uid: 'user-member', email: 'member@test.com' }
-const DRIVER = { uid: 'user-driver', email: 'driver@test.com' }
 const OTHER = { uid: 'user-other', email: 'other@test.com' }
 
 // ---------------------------------------------------------------------------
@@ -84,9 +82,6 @@ before(async () => {
     })
     await setDoc(doc(db, 'workspaces', WORKSPACE_ID, 'members', MEMBER.uid), {
       uid: MEMBER.uid, email: MEMBER.email, role: 'member', joinedAt: new Date(),
-    })
-    await setDoc(doc(db, 'workspaces', WORKSPACE_ID, 'members', DRIVER.uid), {
-      uid: DRIVER.uid, email: DRIVER.email, role: 'driver', joinedAt: new Date(),
     })
 
     // User documents (written by Cloud Function in production)
@@ -205,7 +200,7 @@ describe('workspaces collection', () => {
 
 describe('members subcollection', () => {
   it('allows a member to read the members list', async () => {
-    const ctx = testEnv.authenticatedContext(DRIVER.uid)
+    const ctx = testEnv.authenticatedContext(MEMBER.uid)
     await assertSucceeds(
       getDocs(collection(ctx.firestore(), 'workspaces', WORKSPACE_ID, 'members')),
     )
@@ -333,19 +328,6 @@ describe('invites collection', () => {
       setDoc(doc(ctx.firestore(), 'invites', 'invite-by-member'), {
         workspaceId: WORKSPACE_ID,
         email: 'yet@test.com',
-        role: 'member',
-        createdAt: new Date(),
-        expiresAt: new Date(Date.now() + 48 * 60 * 60 * 1000),
-      }),
-    )
-  })
-
-  it('denies a driver creating an invite', async () => {
-    const ctx = testEnv.authenticatedContext(DRIVER.uid)
-    await assertFails(
-      setDoc(doc(ctx.firestore(), 'invites', 'invite-by-driver'), {
-        workspaceId: WORKSPACE_ID,
-        email: 'etc@test.com',
         role: 'member',
         createdAt: new Date(),
         expiresAt: new Date(Date.now() + 48 * 60 * 60 * 1000),

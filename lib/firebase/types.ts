@@ -1,8 +1,9 @@
 import type { Timestamp } from 'firebase/firestore'
 
-// The four roles enforced throughout the application.
+// The three roles enforced throughout the application.
 // Defined once here so Security Rules, middleware, and UI all use the same set.
-export type Role = 'owner' | 'admin' | 'member' | 'driver'
+// Adding a new role is a one-line change here — the type propagates everywhere.
+export type Role = 'owner' | 'admin' | 'member'
 
 // /users/{uid}
 // Written by the Cloud Function on first sign-in (Issue #3).

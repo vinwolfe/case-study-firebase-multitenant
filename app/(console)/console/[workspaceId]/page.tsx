@@ -13,7 +13,7 @@ import type { MemberDoc, WorkspaceDoc } from '@/lib/firebase/types'
 
 const ACTIVE_WORKSPACE_COOKIE = 'workspace'
 
-const INVITABLE_ROLES: InvitableRole[] = ['admin', 'member', 'driver']
+const INVITABLE_ROLES: InvitableRole[] = ['admin', 'member']
 
 export default function WorkspacePage() {
   const { workspaceId } = useParams<{ workspaceId: string }>()

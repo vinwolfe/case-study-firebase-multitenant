@@ -1,9 +1,5 @@
 # Security Rules Rationale
 
-Written alongside Issue #8. Updated after Issue #9 — all 32 tests pass.
-
----
-
 ## Overview
 
 Firestore Security Rules are the hard security boundary for this application. The Edge Runtime middleware (`middleware.ts`) checks only for cookie presence — it cannot run `firebase-admin`. Server Components verify tokens via the Admin SDK, but a motivated attacker could bypass them and call Firestore directly. Rules are the last line of defence.
@@ -65,7 +61,7 @@ Member removal is out of scope.
 The accept page (`/accept?token=...`) fetches the invite to display the role and workspace name before the user signs in. Requiring authentication here would force a sign-in before showing the invite details, creating friction. The token is the credential: `crypto.randomUUID()` produces 122 bits of entropy, making enumeration infeasible. See `docs/adr/002-invite-token-in-firestore.md`.
 
 **Create — owners and admins only.**
-`isOwnerOrAdmin()` reads the caller's member document in the workspace named in the invite. A non-member cannot create an invite for a workspace they do not belong to; a `member` or `driver` cannot create an invite even if they are a member.
+`isOwnerOrAdmin()` reads the caller's member document in the workspace named in the invite. A non-member cannot create an invite for a workspace they do not belong to; a `member` cannot create an invite even if they are a member.
 
 **Delete — invited user or owner/admin.**
 Deletion happens in two scenarios:
