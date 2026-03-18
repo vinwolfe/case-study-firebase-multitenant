@@ -1,0 +1,88 @@
+# FINDINGS.md
+
+Honest accounting of the build. Filled in as each flow is completed, not retrospectively.
+
+Build started: 2026-03-18
+
+---
+
+## Final Verdict
+
+> _To be written after Security Rules tests pass (Issue #9)._
+
+---
+
+## Per-Flow Results
+
+### Flow 1 — Sign-up
+
+- **Started:** _pending_
+- **Completed:** _pending_
+- **Actual hours:** _pending_
+- **Complexity rating:** ⬜ simpler than expected / ⬜ as expected / ⬜ more complex than expected
+- **Surprises:**
+  > _Specific moments of unexpected complexity or simplicity, with the exact line of code or Firebase behaviour that caused it._
+
+---
+
+### Flow 2 — Workspace Creation
+
+- **Started:** _pending_
+- **Completed:** _pending_
+- **Actual hours:** _pending_
+- **Complexity rating:** ⬜ simpler than expected / ⬜ as expected / ⬜ more complex than expected
+- **Surprises:**
+  > _To be filled in._
+
+---
+
+### Flow 3 — Member Invite
+
+- **Started:** _pending_
+- **Completed:** _pending_
+- **Actual hours:** _pending_
+- **Complexity rating:** ⬜ simpler than expected / ⬜ as expected / ⬜ more complex than expected
+- **Surprises:**
+  > _To be filled in._
+
+---
+
+### Flow 4 — Role-Gated Access
+
+- **Started:** _pending_
+- **Completed:** _pending_
+- **Actual hours:** _pending_
+- **Complexity rating:** ⬜ simpler than expected / ⬜ as expected / ⬜ more complex than expected
+- **Surprises:**
+  > _To be filled in._
+
+---
+
+## What Surprised Us
+
+> _To be written last. Specific, honest observations — not marketing. If something was harder than expected, explain exactly why and what the Firebase behaviour was that caused it._
+
+---
+
+## Assumption — Did It Hold?
+
+> _To be written after Issue #9. The answer is either "yes", "no", or "partially — here is what the boundary is"._
+
+---
+
+## Hours Tracked
+
+| Issue | Description | Hours |
+|-------|-------------|-------|
+| #1 | Install deps & configure Functions workspace | _pending_ |
+| #2 | Firebase client & admin initialisation | _pending_ |
+| #3 | Cloud Function: user doc on signup | _pending_ |
+| #4 | Flow 1 — Sign-up UI & auth | _pending_ |
+| #5 | Flow 2 — Workspace creation | _pending_ |
+| #6 | Flow 3 — Member invite | _pending_ |
+| #7 | Flow 4 — Role-gated middleware & UI | _pending_ |
+| #8 | Firestore Security Rules | _pending_ |
+| #9 | Security Rules tests | _pending_ |
+| #10 | Firebase config files & emulator setup | _pending_ |
+| #11 | Documentation | _pending_ |
+| | **Total** | _pending_ |
