@@ -53,12 +53,14 @@ Build started: 2026-03-18
 
 ### Flow 4 — Role-Gated Access
 
-- **Started:** _pending_
-- **Completed:** _pending_
-- **Actual hours:** _pending_
-- **Complexity rating:** ⬜ simpler than expected / ⬜ as expected / ⬜ more complex than expected
+- **Started:** 2026-03-18
+- **Completed:** 2026-03-18
+- **Actual time:** ~15 min
+- **Complexity rating:** ✅ as expected
 - **Surprises:**
-  > _To be filled in._
+  > **Edge Runtime cannot run firebase-admin.** Next.js middleware runs in the Edge Runtime, which excludes Node.js built-ins. `firebase-admin` depends on Node.js and cannot be imported there. This means middleware can only check for cookie presence — it cannot verify the token. Role enforcement must live in Server Components (Node.js runtime), which can import `firebase-admin` freely. The security boundary is Firestore Security Rules regardless, so this is not a gap — but the layering is non-obvious and worth documenting.
+  >
+  > **Two independent role gates are needed.** The UI hides role-restricted elements (invite form, admin link) client-side for UX — but a user could navigate directly to `/console/[id]/admin`. The Server Component re-checks the role server-side using `verifySession()` and `getMemberRole()` before rendering anything. Both gates are needed: the client check for UX, the server check for correctness.
 
 ---
 
@@ -84,7 +86,7 @@ Build started: 2026-03-18
 | #4 | Flow 1 — Sign-up UI & auth | ~15 min |
 | #5 | Flow 2 — Workspace creation | ~15 min |
 | #6 | Flow 3 — Member invite | ~15 min |
-| #7 | Flow 4 — Role-gated middleware & UI | _pending_ |
+| #7 | Flow 4 — Role-gated middleware & UI | ~15 min |
 | #8 | Firestore Security Rules | _pending_ |
 | #9 | Security Rules tests | _pending_ |
 | #10 | Firebase config files & emulator setup | _pending_ |

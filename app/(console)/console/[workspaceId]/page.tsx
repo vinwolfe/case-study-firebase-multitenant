@@ -171,6 +171,15 @@ export default function WorkspacePage() {
           </div>
         )}
 
+        {canInvite && (
+          <Link
+            href={`/console/${workspaceId}/admin`}
+            className="block text-sm text-gray-500 hover:text-gray-900"
+          >
+            Admin settings →
+          </Link>
+        )}
+
         <Link href="/console" className="block text-sm text-gray-500 hover:text-gray-900">
           ← All workspaces
         </Link>

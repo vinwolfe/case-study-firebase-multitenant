@@ -12,14 +12,16 @@ const AUTH_ROUTES = ['/sign-in', '/sign-up']
 // IMPORTANT — this middleware checks for cookie *presence* only.
 // It does not verify the token cryptographically. That is intentional:
 // the Edge Runtime cannot run firebase-admin, so full token verification
-// happens in Server Components and Route Handlers (see Issue #7).
+// is delegated to Server Components via lib/firebase/server.ts.
 //
-// The actual security boundary is Firestore Security Rules, which reject
-// any request carrying an invalid or expired token regardless of what
-// middleware allows through.
+// Role-gated routes (e.g. /console/[workspaceId]/admin) call verifySession()
+// and getMemberRole() at the top of the Server Component and redirect if the
+// role is insufficient. The middleware ensures the /console prefix always has
+// a session cookie before any Server Component runs.
 //
-// Issue #7 extends this middleware with role-based routing once the
-// workspace membership model is in place.
+// The hard security boundary is Firestore Security Rules, which reject any
+// request carrying an invalid or expired token regardless of what middleware
+// allows through.
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
   const session = request.cookies.get(SESSION_COOKIE)
