@@ -87,7 +87,7 @@ Build started: 2026-03-18
 | #5 | Flow 2 — Workspace creation | ~15 min |
 | #6 | Flow 3 — Member invite | ~15 min |
 | #7 | Flow 4 — Role-gated middleware & UI | ~15 min |
-| #8 | Firestore Security Rules | _pending_ |
+| #8 | Firestore Security Rules | ~15 min |
 | #9 | Security Rules tests | _pending_ |
 | #10 | Firebase config files & emulator setup | _pending_ |
 | #11 | Documentation | _pending_ |

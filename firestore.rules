@@ -1,0 +1,127 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Returns true if the authenticated user is a member of the workspace.
+    function isMember(workspaceId) {
+      return exists(
+        /databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid)
+      );
+    }
+
+    // Returns the role string for the authenticated user in the workspace.
+    // Only call this after confirming isMember() — get() on a missing doc errors.
+    function memberRole(workspaceId) {
+      return get(
+        /databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid)
+      ).data.role;
+    }
+
+    // Returns true if the authenticated user is an owner or admin of the workspace.
+    function isOwnerOrAdmin(workspaceId) {
+      return isMember(workspaceId) && memberRole(workspaceId) in ['owner', 'admin'];
+    }
+
+    // /users/{uid}
+    // Written exclusively by the Cloud Function (Admin SDK bypasses Security Rules).
+    // Users may read their own document; no client can write to this collection.
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /workspaces/{workspaceId} {
+
+      // Only members may read the workspace document.
+      allow read: if request.auth != null && isMember(workspaceId);
+
+      // Any authenticated user may create a workspace. The batch write in
+      // createWorkspace() atomically writes this doc and the owner member doc,
+      // so by the time any other request can read the workspace, the owner
+      // member is already in place.
+      allow create: if request.auth != null
+        && request.resource.data.ownerId == request.auth.uid;
+
+      // Only the owner may update workspace metadata (e.g. rename).
+      allow update: if request.auth != null && memberRole(workspaceId) == 'owner';
+
+      allow delete: if false;
+
+      // /workspaces/{workspaceId}/members/{uid}
+      match /members/{uid} {
+
+        // Any member of the workspace may read the members list.
+        allow read: if request.auth != null && isMember(workspaceId);
+
+        // A user may create their own member document under two conditions:
+        //
+        // 1. Workspace creation (owner role):
+        //    The workspace does not yet exist in the pre-batch state, which
+        //    means this is the atomic batch in createWorkspace(). Firestore
+        //    evaluates rules against pre-batch state, so !exists(workspaceRef)
+        //    is true while the workspace is being created in the same batch.
+        //
+        // 2. Invite acceptance (non-owner role):
+        //    The workspace already exists. Rules cannot verify that a valid
+        //    invite exists for this user — the invite token is unknown at rule
+        //    evaluation time. Invite validity (email match, expiry, single-use
+        //    deletion) is enforced by the acceptInvite() transaction in
+        //    lib/invites.ts. This is a documented limitation: a malicious
+        //    authenticated user who bypasses the application could write
+        //    themselves into any workspace with a non-owner role. Firestore
+        //    Security Rules enforce what they can; the hard boundary is the
+        //    application transaction.
+        allow create: if request.auth != null
+          && uid == request.auth.uid
+          && request.resource.data.uid == request.auth.uid
+          && (
+            (
+              request.resource.data.role == 'owner'
+              && !exists(/databases/$(database)/documents/workspaces/$(workspaceId))
+            )
+            ||
+            (
+              request.resource.data.role != 'owner'
+              && exists(/databases/$(database)/documents/workspaces/$(workspaceId))
+            )
+          );
+
+        // No client may update a member document. Role management is out of
+        // scope for this POC; preventing updates also stops role self-escalation.
+        allow update: if false;
+
+        // Member removal is out of scope for this POC.
+        allow delete: if false;
+      }
+    }
+
+    // /invites/{token}
+    match /invites/{token} {
+
+      // Public read: the accept page fetches the invite before the user signs
+      // in, so authentication cannot be required here. The token itself is the
+      // credential — crypto.randomUUID() provides 122 bits of entropy, making
+      // enumeration infeasible. See docs/adr/002-invite-token-in-firestore.md.
+      allow read: if true;
+
+      // Only workspace owners and admins may create invite tokens.
+      allow create: if request.auth != null
+        && isOwnerOrAdmin(request.resource.data.workspaceId);
+
+      // The acceptInvite() transaction deletes the token on acceptance.
+      // Allow deletion by the invited user (email match on the Auth token) or
+      // a workspace owner/admin (for revocation).
+      //
+      // NOTE: request.auth.token.email reflects the Firebase Auth record email,
+      // which the user may have changed. The application-level email check in
+      // acceptInvite() is the primary control; this rule is defence-in-depth.
+      allow delete: if request.auth != null
+        && (
+          request.auth.token.email == resource.data.email
+          || isOwnerOrAdmin(resource.data.workspaceId)
+        );
+
+      allow update: if false;
+    }
+  }
+}
