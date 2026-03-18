@@ -17,11 +17,13 @@ Build started: 2026-03-18
 ### Flow 1 — Sign-up
 
 - **Started:** 2026-03-18
-- **Completed:** _pending_
-- **Actual hours:** _pending_
-- **Complexity rating:** ⬜ simpler than expected / ⬜ as expected / ⬜ more complex than expected
+- **Completed:** 2026-03-18
+- **Actual time:** ~15 min
+- **Complexity rating:** ✅ more complex than expected
 - **Surprises:**
   > **Gen 2 has no post-creation Auth trigger.** Gen 1 had `functions.auth.user().onCreate()` — a non-blocking trigger that fired after the user record was committed. Gen 2 has no equivalent. The two options are `beforeUserCreated` (blocking, fires before commitment) or writing the document client-side. We chose `beforeUserCreated` for server-side guarantees, but this means a Firestore write failure can block signup. The error is caught and logged rather than re-thrown to mitigate this, but the tradeoff exists and was not anticipated.
+  >
+  > **Session cookie race condition.** After `createUserWithEmailAndPassword` resolves, `router.push` fires immediately. The `AuthProvider`'s `onIdTokenChanged` callback — which writes the session cookie — is async and may not have fired by the time the middleware reads the cookie on the next request. Fixed by explicitly calling `getIdToken()` and writing the cookie in the sign-up/sign-in handlers before pushing. Not a Firebase limitation per se, but a non-obvious interaction between Firebase Auth's async event model and Next.js App Router navigation.
 
 ---
 
@@ -74,10 +76,10 @@ Build started: 2026-03-18
 
 | Issue | Description | Hours |
 |-------|-------------|-------|
-| #1 | Install deps & configure Functions workspace | _pending_ |
-| #2 | Firebase client & admin initialisation | _pending_ |
-| #3 | Cloud Function: user doc on signup | _pending_ |
-| #4 | Flow 1 — Sign-up UI & auth | _pending_ |
+| #1 | Install deps & configure Functions workspace | ~15 min |
+| #2 | Firebase client & admin initialisation | ~15 min |
+| #3 | Cloud Function: user doc on signup | ~15 min |
+| #4 | Flow 1 — Sign-up UI & auth | ~15 min |
 | #5 | Flow 2 — Workspace creation | _pending_ |
 | #6 | Flow 3 — Member invite | _pending_ |
 | #7 | Flow 4 — Role-gated middleware & UI | _pending_ |

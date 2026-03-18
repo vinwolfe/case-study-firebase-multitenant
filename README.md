@@ -70,11 +70,11 @@ Middleware reads the authenticated user's membership document for the active wor
 No real Firebase project needed. All development runs against the Firebase Local Emulator Suite using project ID `demo-firebase-multitenant`.
 
 ```bash
-# 1. Install dependencies
+# 1. Install dependencies (includes Firebase CLI)
 pnpm install
 
-# 2. Install Firebase CLI (if not already installed)
-npm install -g firebase-tools
+# 2. Build Cloud Functions
+pnpm functions:build
 
 # 3. Start the emulator suite
 pnpm emulator

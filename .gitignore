@@ -44,6 +44,7 @@ next-env.d.ts
 /emulator-data
 functions/lib
 functions/node_modules
+*-debug.log
 
 # claude code
 .claude
