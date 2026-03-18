@@ -20,7 +20,7 @@ export default function NewWorkspacePage() {
     setError(null)
 
     try {
-      const workspaceId = await createWorkspace(name.trim(), user.uid)
+      const workspaceId = await createWorkspace(name.trim(), user.uid, user.email ?? '')
       router.push(`/console/${workspaceId}`)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to create workspace.')

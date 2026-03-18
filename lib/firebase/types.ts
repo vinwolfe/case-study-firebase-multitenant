@@ -24,8 +24,11 @@ export interface WorkspaceDoc {
 // uid is stored as a field (redundant with the document ID) to enable a
 // collectionGroup query: "find all workspaces this user is a member of".
 // Without this field there is no clean client-side query across workspaces.
+// email is denormalised here to avoid N+1 user lookups when rendering the
+// members list — fetching /users/{uid} per member would be expensive.
 export interface MemberDoc {
   uid: string
+  email: string
   role: Role
   joinedAt: Timestamp
 }

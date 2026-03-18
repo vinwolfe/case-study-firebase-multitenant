@@ -8,6 +8,7 @@ import {
   serverTimestamp,
   where,
   writeBatch,
+  orderBy,
 } from 'firebase/firestore'
 import { db } from './firebase/client'
 import type { MemberDoc, WorkspaceDoc } from './firebase/types'
@@ -24,7 +25,7 @@ export interface WorkspaceSummary {
 //
 // A writeBatch is used instead of a transaction because there is no
 // read-before-write: we only need atomic writes, not optimistic concurrency.
-export async function createWorkspace(name: string, uid: string): Promise<string> {
+export async function createWorkspace(name: string, uid: string, email: string): Promise<string> {
   const workspaceRef = doc(collection(db, 'workspaces'))
   const memberRef = doc(db, 'workspaces', workspaceRef.id, 'members', uid)
 
@@ -38,6 +39,7 @@ export async function createWorkspace(name: string, uid: string): Promise<string
 
   batch.set(memberRef, {
     uid,
+    email,
     role: 'owner',
     joinedAt: serverTimestamp(),
   } satisfies Omit<MemberDoc, 'joinedAt'> & { joinedAt: ReturnType<typeof serverTimestamp> })
@@ -79,5 +81,25 @@ export async function getWorkspacesForUser(uid: string): Promise<WorkspaceSummar
     id: d.id,
     name: d.data().name as string,
     role: roleByWorkspaceId.get(d.id)!,
+  }))
+}
+
+export interface MemberSummary {
+  uid: string
+  email: string
+  role: MemberDoc['role']
+}
+
+// getMembersForWorkspace fetches all members of a workspace.
+// email is available directly on the member document (denormalised) — no
+// additional user lookups required. See types.ts for the rationale.
+export async function getMembersForWorkspace(workspaceId: string): Promise<MemberSummary[]> {
+  const snap = await getDocs(
+    query(collection(db, 'workspaces', workspaceId, 'members'), orderBy('joinedAt'))
+  )
+  return snap.docs.map((d) => ({
+    uid: d.data().uid as string,
+    email: d.data().email as string,
+    role: d.data().role as MemberDoc['role'],
   }))
 }

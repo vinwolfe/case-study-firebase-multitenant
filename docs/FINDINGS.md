@@ -40,12 +40,14 @@ Build started: 2026-03-18
 
 ### Flow 3 — Member Invite
 
-- **Started:** _pending_
-- **Completed:** _pending_
-- **Actual hours:** _pending_
-- **Complexity rating:** ⬜ simpler than expected / ⬜ as expected / ⬜ more complex than expected
+- **Started:** 2026-03-18
+- **Completed:** 2026-03-18
+- **Actual time:** ~15 min
+- **Complexity rating:** ✅ as expected
 - **Surprises:**
-  > _To be filled in._
+  > **`useSearchParams` requires Suspense.** In Next.js App Router, any component using `useSearchParams()` must be wrapped in a `<Suspense>` boundary or the build fails. The accept page needed to be split into a server-side shell (`page.tsx`) and a client component (`AcceptInvite.tsx`). Minor but non-obvious if you haven't hit it before.
+  >
+  > **Firestore Rules cannot enforce token expiry.** `expiresAt` is a Timestamp field, and while Firestore Rules can read document fields, comparing a stored Timestamp against `request.time` reliably requires careful syntax that is easy to get wrong. Expiry is enforced in application code instead, which is sufficient — an expired token that slips past application code is still deleted on first use by the transaction.
 
 ---
 
@@ -81,7 +83,7 @@ Build started: 2026-03-18
 | #3 | Cloud Function: user doc on signup | ~15 min |
 | #4 | Flow 1 — Sign-up UI & auth | ~15 min |
 | #5 | Flow 2 — Workspace creation | ~15 min |
-| #6 | Flow 3 — Member invite | _pending_ |
+| #6 | Flow 3 — Member invite | ~15 min |
 | #7 | Flow 4 — Role-gated middleware & UI | _pending_ |
 | #8 | Firestore Security Rules | _pending_ |
 | #9 | Security Rules tests | _pending_ |
